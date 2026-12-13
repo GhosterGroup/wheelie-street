@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#101318" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Wheelie Street</title>
+    <script type="module" crossorigin src="./assets/index-Dds_YVme.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/telegram-BcrE0RAx.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-DvrVRxBA.css">
+  </head>
+  <body>
+    <small id="save-warning" hidden>Сохранение недоступно</small><main id="app" class="app-shell">
+      <section id="play-view" class="view-panel play-view" aria-label="Заезд">
+        <header class="brand-row"><div class="logo"><i></i>WHEELIE <b>STREET</b></div><div class="coin-pill" aria-label="Баланс монет">
+                <span class="coin-icon" aria-hidden="true">◉</span>
+                <strong id="coin-balance">0</strong>
+              </div></header>
+        <div id="game-stage" class="game-stage">
+          <div id="game-root" aria-label="Игровая сцена Wheelie Street"></div>
+
+          <header class="stage-top">
+            <div class="chase-readout">
+              <span id="police-distance">ДПС: 18 м</span>
+              <strong id="chase-stars" role="img">★</strong>
+              <progress id="chase-progress" max="1" value="0"></progress>
+            </div>
+            <div class="stage-actions">
+              
+              <button id="vibration-button" class="stage-icon-button" aria-label="Отключить вибрацию" title="Вибрация"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H16V19H8ZM4 8V16M20 8V16M1 10V14M23 10V14"/></svg></button>
+              <button id="fullscreen-button" class="stage-icon-button" aria-label="Полноэкранный режим" title="На весь экран"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/></svg></button>
+              <button id="pause-button" class="pause-button" aria-label="Пауза"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5V19M16 5V19"/></svg></button>
+            </div>
+          </header>
+
+          <div id="angle-readout" class="angle-readout" hidden>
+            <svg viewBox="0 0 130 74" aria-hidden="true"><path d="M8 68a57 57 0 0 1 114 0"/><path class="angle-needle" d="M65 67 91 28"/></svg>
+            <strong id="stage-angle">0°</strong>
+          </div>
+
+          <div id="toast" class="toast" role="status" aria-live="polite"><b>32–52°</b> бонус &nbsp; / &nbsp; <b>90°</b> искры ×2</div>
+
+        </div>
+          <div id="paused-overlay" class="state-overlay" hidden>
+            <div class="overlay-card">
+              <span class="overlay-kicker">WHEELIE STREET</span>
+              <h1>Пауза</h1><p id="next-goal"></p>
+              <p>С каждой звездой ДПС ускоряется. Мощный двигатель помогает уходить от погони. Вили ускоряет набор звёзд на 15%, а 12 O’Clock — на 40%.</p><button id="finish" class="secondary-button">Завершить и забрать монеты</button>
+              <button id="resume-button" class="primary-button">ПРОДОЛЖИТЬ <span>→</span></button>
+            </div>
+          </div>
+
+          <div id="fall-overlay" class="state-overlay" hidden>
+            <div class="overlay-card crash-card">
+              <span class="overlay-kicker">ЗАЕЗД ОКОНЧЕН</span>
+              <h1>Почти удержал.</h1>
+              <p id="crash-detail">Следи за углом и мягче работай газом.</p>
+              <div class="crash-stats">
+                <div><span>ОЧКИ ВИЛИ</span><strong id="final-score">0</strong></div>
+                <div><span>ДИСТАНЦИЯ</span><strong id="final-distance">0 м</strong></div>
+              </div>
+              <div class="finish-line"><span>Пик <b id="final-speed"></b></span><span>Вили <b id="final-wheelie"></b></span></div>
+              <div id="awards" hidden></div>
+              <div id="best-hold" hidden></div>
+              <div class="run-reward"><span>НАГРАДА</span><strong><i aria-hidden="true">◉</i> <span id="final-coins">0</span></strong></div>
+              <div class="overlay-actions">
+                <button id="retry-button" class="primary-button">ЕЩЁ ЗАЕЗД <span>↻</span></button>
+                <button id="garage-after-run" class="secondary-button">ГАРАЖ</button>
+              </div>
+            </div>
+          </div>
+
+        <section class="ride-stats" aria-label="Показатели заезда">
+          <div class="stat-block">
+            <span>СКОРОСТЬ</span>
+            <strong><b id="hud-speed">0</b><small>КМ/Ч</small></strong>
+          </div>
+          <div class="stat-block stat-score">
+            <span>ОЧКИ ВИЛИ</span>
+            <strong id="hud-score">0</strong>
+            <em id="hud-multiplier">×1</em>
+          </div>
+          <div class="stat-block">
+            <span>ДИСТАНЦИЯ</span>
+            <strong><b id="hud-distance">0</b><small>М</small></strong>
+          </div>
+          <span id="hud-bike-name" class="visually-hidden">PITBIKE 125 · 8 HP</span>
+          <span id="hud-wheelie-time" class="visually-hidden">0.0 С</span>
+        </section>
+
+        <section class="balance-panel" aria-label="Баланс мотоцикла">
+          <div class="balance-heading"><span>БАЛАНС</span><strong id="hud-angle">0°</strong></div>
+          <div class="balance-track" role="meter" aria-label="Угол наклона мотоцикла" aria-valuemin="0" aria-valuemax="90" aria-valuenow="0">
+            <i class="balance-danger balance-danger-left"></i>
+            <i class="balance-safe"></i>
+            <i class="balance-danger balance-danger-right"></i>
+            <b id="balance-indicator"></b>
+          </div>
+          <div class="balance-foot"><span>0°</span><span id="hud-balance">НА ЗЕМЛЕ</span><span>90°</span></div>
+        </section>
+
+        <footer class="controls" aria-label="Управление мотоциклом">
+          <button id="brake-control" class="ride-control brake-control" data-control="rearBrake" aria-label="Задний тормоз">
+            <span class="control-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12A7 7 0 1 1 5 12A7 7 0 1 1 19 12M4 5Q-1 12 4 19M20 5Q25 12 20 19M12 8V13M12 16h.1"/></svg></span><strong>ТОРМОЗ</strong><kbd>A</kbd>
+          </button>
+          <button id="throttle-control" class="ride-control throttle-control" data-control="throttle" aria-label="Газ">
+            <span class="control-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18A10 10 0 1 1 21 18ZM12 15L17 9M5 13H6M8 8L9 9M12 6V7"/></svg></span><strong>ГАЗ</strong><kbd>D</kbd>
+          </button>
+        </footer>
+      </section>
+
+      <section id="garage-view" class="view-panel secondary-screen" aria-labelledby="garage-heading" hidden>
+        <header class="screen-header">
+          <div><span class="eyebrow">WHEELIE STREET</span><h1 id="garage-heading">Гараж</h1></div>
+          <div class="coin-pill coin-pill-large"><span class="coin-icon" aria-hidden="true">◉</span><strong id="garage-coins">0</strong></div>
+        </header>
+        <article class="garage-feature">
+          <div class="garage-bike-preview" aria-label="Изображение выбранного мотоцикла">
+            
+            <span class="garage-tag">ВЫБРАН</span>
+          </div>
+          <div class="garage-feature-info">
+            <span id="garage-bike-class" class="eyebrow">PITBIKE · 125 СМ³</span>
+            <h2 id="garage-bike-name">Китайский Pitbike 125</h2>
+            <div class="bike-specs">
+              <div><span>МОЩНОСТЬ</span><strong id="garage-bike-power">8 л.с.</strong></div>
+              <div><span>МАКС. СКОР.</span><strong id="garage-bike-speed">42 км/ч</strong></div>
+              <div><span>ТОРМОЗ</span><strong id="garage-bike-brake">4.8 м/с²</strong></div>
+            </div>
+            <button id="garage-bike-action" class="primary-button garage-action">ВЫБРАТЬ МОТОЦИКЛ</button>
+          </div>
+        </article>
+        <div class="catalog-heading"><div><span class="eyebrow">КОЛЛЕКЦИЯ</span><h2>Мотопарк</h2></div><span id="garage-owned-count">1 / 16</span></div>
+        <div class="filters"><button aria-pressed="true" data-group="all">Все</button><button aria-pressed="false" data-group="owned">Мои</button><button aria-pressed="false" data-group="store">В продаже</button></div>
+        <div id="bike-catalog" class="bike-catalog" aria-live="polite"></div>
+      </section>
+
+      <section id="top-view" class="view-panel secondary-screen" aria-labelledby="top-heading" hidden>
+        <header class="screen-header"><div><span class="eyebrow">WHEELIE STREET</span><h1 id="top-heading">Рекорды</h1></div><span class="local-badge">На устройстве</span></header>
+        <div class="records-grid">
+          <article class="record-card"><span>РЕКОРД ВИЛИ</span><strong id="best-score">0</strong></article>
+          <article class="record-card"><span>ДИСТАНЦИЯ</span><strong id="best-distance">0 м</strong></article>
+        </div>
+        <div class="hold-record"><b>90°</b><span>Лучшее удержание</span><strong id="hold-record"></strong></div>
+        <section class="setup"><div class="section-label">Испытания <small id="award-count"></small></div><div id="missions"></div></section>
+        <div class="leaderboard-panel"><div class="catalog-heading"><div><span class="eyebrow">ТВОИ ЗАЕЗДЫ</span><h2>Лучшие заезды</h2></div><span>ТОП 5</span></div><ol id="leaderboard-list" class="leaderboard-list"></ol></div>
+        <p class="screen-note">Сохраняются пять лучших заездов по очкам вили.</p>
+      </section>
+
+      <section id="shop-view" class="view-panel secondary-screen" aria-labelledby="shop-heading" hidden>
+        <header class="screen-header"><div><span class="eyebrow">WHEELIE STREET</span><h1 id="shop-heading">Тюнинг</h1></div><div class="coin-pill coin-pill-large"><span class="coin-icon" aria-hidden="true">◉</span><strong id="shop-coins">0</strong></div></header>
+        
+        <div class="shop-intro"><span class="shop-emblem">⚙</span><div><strong>Собери байк под себя</strong><p>Запчасти покупаются за монеты и меняют физику мотоцикла.</p></div></div>
+        <section class="setup"><div class="section-label">Режим езды <small>Бесплатно</small></div>
+        <div id="modes" class="filters"></div><p id="mode-hint"></p></section>
+        <div class="paint-panel"><div class="section-label">Окраска <small>Бесплатно</small></div><div id="paints"></div></div>
+        <div class="section-label">Детали <small id="parts-count"></small></div><div id="upgrade-catalog" class="upgrade-catalog"></div>
+        <p class="screen-note">Покупка детали завершает текущий заезд с выплатой награды. </p>
+      </section>
+
+      <section class="view-panel secondary-screen" id="store-view" hidden aria-label="Магазин">
+        <header class="screen-header"><div><span class="eyebrow">WHEELIE STREET</span><h1>Магазин</h1></div><span class="stars-logo">★ Telegram Stars</span></header>
+        <article id="kit-preview">
+          <div class="kit-label">ПРИМЕРКА</div><div id="kit-art"></div>
+          <h2 id="kit-name"></h2><p id="kit-description"></p>
+        </article>
+        <div class="section-label">Неон <small>На все байки</small></div>
+        <div id="kit-grid"></div>
+        <label id="terms-row" hidden><input type="checkbox" id="kit-terms"> Принимаю условия покупки</label>
+        <button class="primary-button" id="kit-buy" disabled>Загрузка…</button>
+        <p role="status" id="kit-status"></p>
+        <button class="secondary-button" id="kit-refresh">Восстановить покупки</button>
+        <details><summary>Условия покупки и поддержка</summary><p>Разовая покупка за Telegram Stars открывает оформление на этом аккаунте Telegram для всех мотоциклов. На скорость и очки не влияет. После подтверждения платежа набор появится в коллекции. Если набор не появился, нажми «Восстановить покупки». По вопросам оплаты и возврата отправь /paysupport в чат с ботом. При возврате доступ к набору снимается.</p></details>
+      </section>
+      <dialog id="purchase" class="overlay-card" aria-labelledby="part-name">
+        <span class="overlay-kicker" id="part-bike"></span><h1 id="part-name"></h1>
+        <p id="part-hint"></p><div id="comparison"></div>
+        <p id="ride-warning">Текущий заезд завершится. Заработанные монеты сохранятся.</p>
+        <button class="primary-button" id="install"></button><button class="secondary-button" id="cancel">Отмена</button>
+      </dialog>
+      <div id="notice" role="status" hidden></div>
+      <nav class="bottom-nav" aria-label="Разделы игры">
+        <button class="nav-button is-active" data-view="play-view" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12Q4 6 8 7L12 8 16 7Q20 6 21 12L22 17Q22 22 18 19L15 16H9L6 19Q2 22 2 17ZM6 12H10M8 10V14M16 12h.1M18 10h.1"/></svg><small>Играть</small></button>
+        <button class="nav-button" data-view="garage-view"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21V8L12 3 22 8V21H18V11H6V21ZM6 15H18M6 19H18"/></svg><small>Гараж</small></button>
+        <button class="nav-button" data-view="top-view"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4H18V9A6 6 0 0 1 6 9ZM6 6H2Q2 12 7 12M18 6H22Q22 12 17 12M12 15V20M8 21H16"/></svg><small>Рекорды</small></button>
+        <button class="nav-button" data-view="shop-view"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6H9M13 6H21M3 18H13M17 18H21M3 12H5M9 12H21M9 4H13V8H9ZM5 10H9V14H5ZM13 16H17V20H13Z"/></svg><small>Тюнинг</small></button>
+        <button class="nav-button" data-view="store-view"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8H20L21 21H3ZM8 10V6A4 4 0 0 1 16 6V10M9 14L12 17 15 14"/></svg><small>Магазин</small></button>
+      </nav>
+    </main>
+  </body>
+</html>
