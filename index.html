@@ -8,9 +8,9 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <title>Wheelie Street</title>
-    <script type="module" crossorigin src="./assets/index-CYTeACjo.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/telegram-BcrE0RAx.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-CLhr30-7.css">
+    <script type="module" crossorigin src="./assets/index-DZkyWHKx.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/telegram-G4xxYFqW.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-Dqhm1mCa.css">
   </head>
   <body>
     <small id="save-warning" hidden>Сохранение недоступно</small><main id="app" class="app-shell">
@@ -41,7 +41,7 @@
             <strong id="stage-angle">0°</strong>
           </div>
 
-          <div id="toast" class="toast" role="status" aria-live="polite"><b>32–52°</b> бонус &nbsp; / &nbsp; <b>90°</b> искры ×2</div>
+          <div id="toast" class="toast" role="status" aria-live="polite"><b>32–52°</b> бонус &nbsp; / &nbsp; <b>90°</b> искры ×2 · сбрось газ</div>
 
         </div>
           <div id="paused-overlay" class="state-overlay" hidden>
@@ -99,7 +99,7 @@
             <i class="balance-danger balance-danger-right"></i>
             <b id="balance-indicator"></b>
           </div>
-          <div class="balance-foot"><span>0°</span><span id="hud-balance">НА ЗЕМЛЕ</span><span>90°</span></div>
+          <div class="balance-foot"><span>0°</span><span id="hud-balance">НА ЗЕМЛЕ</span><span>104°</span></div>
         </section>
 
         <footer class="controls" aria-label="Управление мотоциклом">
@@ -156,6 +156,10 @@
         <div class="shop-intro"><span class="shop-emblem">⚙</span><div><strong>Собери байк под себя</strong><p>Запчасти покупаются за монеты и меняют физику мотоцикла.</p></div></div>
         <section class="setup"><div class="section-label">Режим езды <small>Бесплатно</small></div>
         <div id="modes" class="filters"></div><p id="mode-hint"></p></section>
+        <div class="paint-panel" id="customize">
+          <div class="section-label">Райдер <small>Экипировка</small></div><div id="riders"></div>
+          <div class="section-label">Наклейка <small>На этот байк</small></div><div class="filters" id="decals"></div>
+        </div>
         <div class="paint-panel"><div class="section-label">Окраска <small>Бесплатно</small></div><div id="paints"></div></div>
         <div class="section-label">Детали <small id="parts-count"></small></div><div id="upgrade-catalog" class="upgrade-catalog"></div>
         <p class="screen-note">Покупка детали завершает текущий заезд с выплатой награды. </p>
