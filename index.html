@@ -8,9 +8,9 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <title>Wheelie Street</title>
-    <script type="module" crossorigin src="./assets/index-BFK1yR9m.js"></script>
+    <script type="module" crossorigin src="./assets/index-DbGmQSKP.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/telegram-G4xxYFqW.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-B5jFSU7W.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-h8E7kpdU.css">
   </head>
   <body>
     <small id="save-warning" hidden>Сохранение недоступно</small><main id="app" class="app-shell">
@@ -94,7 +94,6 @@
           <span id="hud-wheelie-time" class="visually-hidden">0.0 С</span>
         </section>
 
-        <section id="traffic-info" hidden><div><b id="traffic-hint"></b><small id="traffic-count"></small></div><div class="lanes"><i></i><i></i></div></section>
         <section class="balance-panel" aria-label="Баланс мотоцикла">
           <div class="balance-heading"><span>БАЛАНС</span><strong id="hud-angle">0°</strong></div>
           <div class="balance-track" role="meter" aria-label="Угол наклона мотоцикла" aria-valuemin="0" aria-valuemax="90" aria-valuenow="0">
@@ -110,7 +109,7 @@
           <button id="brake-control" class="ride-control brake-control" data-control="rearBrake" aria-label="Задний тормоз">
             <span class="control-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12A7 7 0 1 1 5 12A7 7 0 1 1 19 12M4 5Q-1 12 4 19M20 5Q25 12 20 19M12 8V13M12 16h.1"/></svg></span><strong>ТОРМОЗ</strong><kbd>A</kbd>
           </button>
-          <button id="lane-control" class="ride-control" hidden><strong>⇅ Полоса</strong></button>
+          <div id="lane-control" hidden><button data-lane="1" aria-label="На полосу выше">↑</button><button data-lane="-1" aria-label="На полосу ниже">↓</button></div>
           <button id="throttle-control" class="ride-control throttle-control" data-control="throttle" aria-label="Газ">
             <span class="control-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18A10 10 0 1 1 21 18ZM12 15L17 9M5 13H6M8 8L9 9M12 6V7"/></svg></span><strong>ГАЗ</strong><kbd>D</kbd>
           </button>
